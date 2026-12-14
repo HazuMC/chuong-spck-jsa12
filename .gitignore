@@ -1,0 +1,56 @@
+# ===== Dependencies & build =====
+node_modules
+dist
+dist-ssr
+.vite
+coverage
+
+# ===== Biến môi trường & bí mật (KHÔNG BAO GIỜ push) =====
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+secrets.json
+credentials.json
+service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+.claude/settings.local.json
+
+# ===== Tài liệu Markdown =====
+*.md
+
+# ===== File Word / Office =====
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+~$*
+
+# ===== Log =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ===== Hệ điều hành & editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.swp
