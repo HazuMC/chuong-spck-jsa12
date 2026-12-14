@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { cinemas } from '../data/cinemas'
-import { nowShowingMovies } from '../data/movies'
+import { nowShowingMovies, posterUrl } from '../data/movies'
 import {
   buildBooking,
   buildSeatMap,
@@ -34,7 +34,7 @@ const steps = [
     id: 1,
     shortLabel: 'Phim',
     title: 'Chọn phim',
-    description: 'Chọn một phim đang chiếu. Bạn có thể đổi phim bất cứ lúc nào trước khi xác nhận.',
+    description: 'Chọn một phim đang chiếu tại rạp. Bạn có thể đổi phim bất cứ lúc nào trước khi xác nhận.',
   },
   {
     id: 2,
@@ -319,16 +319,23 @@ export default function Booking({ request }) {
                         type="button"
                         onClick={() => handleMovieChange(movie.id)}
                         aria-pressed={selected}
-                        className={`flex w-full flex-col rounded-[12px] border p-4 text-left transition-colors duration-200 ${
+                        className={`flex w-full gap-4 rounded-[12px] border p-3 text-left transition-colors duration-200 ${
                           selected
                             ? 'border-signal bg-signal/[0.08]'
                             : 'border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]'
                         }`}
                       >
+                        <img
+                          src={posterUrl(movie.poster, 'w154')}
+                          alt=""
+                          loading="lazy"
+                          className="aspect-[2/3] w-[68px] shrink-0 rounded-[6px] object-cover"
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col">
                         <div className="flex w-full items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold text-[#FF8086]">{movie.primaryGenre}</p>
-                            <p className="mt-1 font-display text-xl leading-none text-bone">{movie.title}</p>
+                            <p className="mt-1 font-display text-lg leading-tight text-bone uppercase">{movie.title}</p>
                           </div>
                           <span
                             className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${
@@ -348,6 +355,7 @@ export default function Booking({ request }) {
                             <Star className="size-3 fill-amber text-amber" aria-hidden="true" />
                             {movie.rating.toFixed(1)}
                           </span>
+                        </div>
                         </div>
                       </button>
                     )

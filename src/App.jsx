@@ -29,7 +29,7 @@ export default function App() {
     <div className="min-h-screen bg-ink">
       <Header />
       <main>
-        <Hero />
+        <Hero onBookMovie={handleBookMovie} />
         <MovieList onBookMovie={handleBookMovie} />
         <Booking request={bookingRequest} />
         <CtaSection />

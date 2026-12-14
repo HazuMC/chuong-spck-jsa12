@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Clock, Star, Ticket } from 'lucide-react'
-import { GENRE_FILTERS, nowShowingMovies } from '../data/movies'
-import MoviePoster from './MoviePoster'
+import { GENRE_FILTERS, nowShowingMovies, posterUrl } from '../data/movies'
 import Button from './ui/Button'
 
 export default function MovieList({ onBookMovie }) {
@@ -9,7 +8,7 @@ export default function MovieList({ onBookMovie }) {
 
   const filteredMovies = useMemo(() => {
     if (activeGenre === 'Tất cả') return nowShowingMovies
-    return nowShowingMovies.filter((movie) => movie.primaryGenre === activeGenre)
+    return nowShowingMovies.filter((movie) => movie.genres.includes(activeGenre))
   }, [activeGenre])
 
   return (
@@ -19,14 +18,11 @@ export default function MovieList({ onBookMovie }) {
           <div>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <h2 className="font-display text-[clamp(3.1rem,6vw,5.6rem)] leading-none text-bone">
-                NOW SHOWING
+                PHIM ĐANG CHIẾU
               </h2>
-              <span className="rounded-full border border-amber/30 bg-amber/[0.07] px-3 py-1.5 text-[11px] font-semibold text-amber">
-                Dữ liệu demo
-              </span>
             </div>
             <p className="mt-4 max-w-[62ch] text-sm leading-6 text-mist">
-              Phim, thể loại và đánh giá là dữ liệu mẫu để kiểm thử giao diện, không phải lịch chiếu thực tế.
+              Những bộ phim đang chiếu tại rạp Việt Nam. Thông tin và hình ảnh phim từ TMDB; rạp, suất chiếu và giá vé là dữ liệu demo.
             </p>
           </div>
         </div>
@@ -61,17 +57,23 @@ export default function MovieList({ onBookMovie }) {
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-5 md:grid-cols-3 md:gap-x-6 xl:grid-cols-5">
             {filteredMovies.map((movie) => (
                 <article key={movie.id} className="group flex h-full flex-col">
-                  <div className="relative overflow-hidden rounded-[2px] bg-ink-raised">
-                    <MoviePoster
-                      variant={movie.poster}
-                      title={movie.title}
-                      className="aspect-[2/3] w-full transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+                  <div className="relative overflow-hidden rounded-[6px] bg-ink-raised shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+                    <img
+                      src={posterUrl(movie.poster, 'w342')}
+                      srcSet={`${posterUrl(movie.poster, 'w342')} 342w, ${posterUrl(movie.poster, 'w500')} 500w`}
+                      sizes="(min-width: 1280px) 18vw, (min-width: 768px) 30vw, 46vw"
+                      alt={`Poster phim ${movie.title}`}
+                      loading="lazy"
+                      className="aspect-[2/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                     />
+                    <span className="absolute top-2.5 left-2.5 rounded-[3px] bg-ink/80 px-1.5 py-0.5 text-[11px] font-bold text-bone backdrop-blur">
+                      {movie.age}
+                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col pt-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-[1.35rem] leading-[1.04] text-bone sm:text-[1.55rem]">
+                      <h3 className="line-clamp-2 font-display text-[1.2rem] leading-[1.1] text-bone uppercase sm:text-[1.35rem]">
                         {movie.title}
                       </h3>
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-bone">
@@ -80,9 +82,6 @@ export default function MovieList({ onBookMovie }) {
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs leading-5 text-mist sm:text-[13px]">
-                      {movie.genres.join(', ')}
-                    </p>
 
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-mist">
                       <span className="inline-flex items-center gap-1.5">
@@ -90,7 +89,7 @@ export default function MovieList({ onBookMovie }) {
                         {movie.duration} phút
                       </span>
                       <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-                      <span>Độ tuổi {movie.age}</span>
+                      <span>{movie.genres[0]}</span>
                     </div>
 
                     <div className="mt-auto pt-4">
@@ -100,7 +99,7 @@ export default function MovieList({ onBookMovie }) {
                         className="w-full justify-between"
                         onClick={() => onBookMovie(movie.id)}
                       >
-                        BOOK TICKET
+                        ĐẶT VÉ
                         <Ticket className="size-4" aria-hidden="true" />
                       </Button>
                     </div>
