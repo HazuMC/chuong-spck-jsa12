@@ -1,14 +1,24 @@
+# ==========================================================================
+# CINEVERSE — .gitignore
+# Mục tiêu: không push file bí mật, tài liệu (.md), file Word và rác hệ thống.
+# ==========================================================================
+
 # ===== Dependencies & build =====
-node_modules
-dist
+node_modules/
+dist/
 dist-ssr
+build
 .vite
 coverage
+.cache
 
 # ===== Biến môi trường & bí mật (KHÔNG BAO GIỜ push) =====
-.env
-.env.*
-!.env.example
+# Mọi file .env đều bị bỏ qua, chỉ giữ lại file mẫu .env.example
+# Dùng /... để chặn cả ở thư mục con. Dòng ! KHÔNG có dấu / ở đầu để thắng
+# quy tắc "*.local" bên dưới.
+**/.env
+**/.env.*
+!**/.env.example
 *.local
 *.pem
 *.key
@@ -31,6 +41,7 @@ firestore-debug.log
 
 # ===== Tài liệu Markdown =====
 *.md
+*.mdx
 
 # ===== File Word / Office =====
 *.doc
@@ -38,7 +49,31 @@ firestore-debug.log
 *.docm
 *.dot
 *.dotx
+*.dotm
+*.rtf
+*.odt
+*.pages
+# File tạm Word/LibreOffice tự tạo khi đang mở tài liệu
 ~$*
+*.tmp
+
+# ===== File Excel / PowerPoint / PDF (nếu nhạy cảm) =====
+# Bỏ comment các dòng dưới nếu muốn bỏ qua cả file này
+# *.xls
+# *.xlsx
+# *.ppt
+# *.pptx
+# *.pdf
+
+# ===== Ảnh & phương tiện (thiết kế/đồ họa) =====
+# Dự án dùng SVG nên các file ảnh raster thường chỉ là bản nháp
+*.psd
+*.ai
+*.sketch
+*.fig
+*.zip
+*.rar
+*.7z
 
 # ===== Log =====
 *.log
@@ -50,7 +85,12 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+.idea
 .vscode/*
 !.vscode/extensions.json
-.idea
 *.swp
+
+# ===== Ghi chú lưu ý (xem README) =====
+# README.md và mọi file .md khác đều bị bỏ qua theo yêu cầu.
+# Nếu bạn đổi ý và muốn push README.md, thêm dòng sau vào cuối file này:
+#   !README.md
